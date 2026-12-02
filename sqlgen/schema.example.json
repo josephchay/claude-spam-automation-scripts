@@ -1,0 +1,56 @@
+{
+  "tables": {
+    "users": {
+      "comment": "Application users",
+      "columns": {
+        "id":         {"type": "bigint", "pk": true, "auto": true},
+        "email":      {"type": "string(255)", "nullable": false, "unique": true},
+        "full_name":  {"type": "string(120)", "nullable": false},
+        "role":       {"type": "string(20)", "nullable": false, "default": "member",
+                       "enum": ["admin", "member", "guest"]},
+        "is_active":  {"type": "bool", "nullable": false, "default": true},
+        "created_at": {"type": "timestamptz", "nullable": false, "default": "=now"}
+      }
+    },
+    "categories": {
+      "columns": {
+        "id":        {"type": "int", "pk": true, "auto": true},
+        "name":      {"type": "string(80)", "nullable": false, "unique": true},
+        "parent_id": {"type": "int", "references": "categories.id", "on_delete": "set null"}
+      }
+    },
+    "products": {
+      "columns": {
+        "id":          {"type": "bigint", "pk": true, "auto": true},
+        "sku":         {"type": "string(40)", "nullable": false, "unique": true},
+        "name":        {"type": "string(200)", "nullable": false},
+        "description": {"type": "text"},
+        "price":       {"type": "decimal(10,2)", "nullable": false, "check": "price >= 0"},
+        "stock":       {"type": "int", "nullable": false, "default": 0},
+        "category_id": {"type": "int", "references": "categories.id", "on_delete": "set null"},
+        "created_at":  {"type": "timestamptz", "nullable": false, "default": "=now"},
+        "updated_at":  {"type": "timestamptz", "nullable": false, "default": "=now"}
+      },
+      "indexes": [{"columns": ["category_id", "price"]}]
+    },
+    "orders": {
+      "columns": {
+        "id":        {"type": "bigint", "pk": true, "auto": true},
+        "user_id":   {"type": "bigint", "nullable": false, "references": "users.id", "on_delete": "cascade"},
+        "status":    {"type": "string(20)", "nullable": false, "default": "pending",
+                      "enum": ["pending", "paid", "shipped", "cancelled"]},
+        "total":     {"type": "decimal(12,2)", "nullable": false, "default": 0},
+        "placed_at": {"type": "timestamptz", "nullable": false, "default": "=now"}
+      }
+    },
+    "order_items": {
+      "comment": "Composite primary key: one row per product in an order",
+      "columns": {
+        "order_id":   {"type": "bigint", "pk": true, "references": "orders.id", "on_delete": "cascade"},
+        "product_id": {"type": "bigint", "pk": true, "references": "products.id", "on_delete": "restrict"},
+        "quantity":   {"type": "int", "nullable": false, "default": 1, "check": "quantity > 0"},
+        "unit_price": {"type": "decimal(10,2)", "nullable": false}
+      }
+    }
+  }
+}

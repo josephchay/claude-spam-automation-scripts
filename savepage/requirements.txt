@@ -1,0 +1,3 @@
+playwright>=1.40
+beautifulsoup4>=4.12     # needed for the offline "mirror" output
+Pillow>=10.0             # optional: stitches very tall screenshots into a single PNG

@@ -1,0 +1,9 @@
+flask>=3.0
+requests>=2.31
+python-dotenv>=1.0
+# timezone database (needed on Windows)
+tzdata
+# production server (Linux/macOS)
+gunicorn>=22.0; platform_system != "Windows"
+# optional: only needed for AI replies (set ANTHROPIC_API_KEY to enable)
+anthropic

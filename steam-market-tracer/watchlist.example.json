@@ -1,0 +1,45 @@
+{
+  "currency": 1,
+  "delay_seconds": 3.5,
+  "alert_cooldown_hours": 12,
+  "move_window_hours": 24,
+  "avg_days": 7,
+  "min_samples": 6,
+  "min_volume": 0,
+  "refresh_minutes": 0,
+  "items": [
+    {
+      "appid": 730,
+      "name": "AK-47 | Redline (Field-Tested)",
+      "buy_below": 12.0,
+      "sell_above": 20.0,
+      "move_pct": 10,
+      "dip_pct": 8,
+      "refresh_minutes": 15
+    },
+    {
+      "appid": 730,
+      "name": "Fracture Case",
+      "buy_below": 0.6,
+      "min_volume": 200,
+      "refresh_minutes": 60
+    },
+    {
+      "appid": 440,
+      "name": "Mann Co. Supply Crate Key",
+      "sell_above": 2.5,
+      "margin_pct": 5
+    }
+  ],
+  "holdings": [
+    {
+      "appid": 730,
+      "name": "Fracture Case",
+      "lots": [
+        {"qty": 100, "cost": 0.55, "date": "2026-11-20"}
+      ],
+      "take_profit_pct": 20,
+      "stop_loss_pct": 15
+    }
+  ]
+}
