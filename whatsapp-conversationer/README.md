@@ -1,48 +1,86 @@
-From https://claude.ai/share/74181414-5980-4fa8-ac43-0d006d32ed06
+# WhatsApp reply assistant
 
-I've written two scripts: wa_assistant.py learns your reply habits and ranks suggestions in the terminal, and wa_bridge.js is an optional live link to WhatsApp. I ran the Python side end to end on made-up chat exports. The live link I could only run against a stand-in for the WhatsApp library, so it has never talked to real WhatsApp.
+Five files. Put them all in one folder:
+
+| File | What it does |
+|---|---|
+| `wa_assistant.py` | Learns your reply habits from stored messages; ranks reply options; the terminal chat loop. No dependencies beyond Python 3.8+. |
+| `wa_client.js` | Shared WhatsApp Web connection (QR scan + session) used by the two scripts below. |
+| `wa_python.js` | Finds a working `python`/`python3`/`py` so `wa_sync.js`/`wa_bridge.js` don't have to guess one command name (see Troubleshooting). |
+| `wa_sync.js` | One-time/repeatable: pulls full chat history via the API into `wa_data/` - no per-chat "Export Chat" clicking. |
+| `wa_bridge.js` | Live mode: shows ranked replies for incoming messages in your terminal and (optionally) sends your pick. |
+| `wa_notify.js` | The notification strategy - desktop/Telegram/log, quiet hours, cooldown, escalation. Used by `wa_bridge.js`; also runnable on its own. |
+
+## The one step that can't be automated away
+
+Reading an account's WhatsApp messages - through this project or any other tool - requires either:
+
+1. **Linking a device** (WhatsApp > Settings > Linked Devices > Link a Device, a QR scan), or
+2. **The account owner's own chat export**, or
+3. **WhatsApp's official Business API**, which swaps the QR code for a different authorization step (a verified business account + API token).
+
+That's not a limitation of this code - it's what end-to-end encryption means. The link/export/token step *is* the account owner's authorization for a device to read their messages; there's no setting or script that removes it without instead compromising WhatsApp's servers or installing hidden monitoring software on someone's phone, neither of which this project does.
+
+What `wa_sync.js` removes is the *manual, repeated* part: after that one QR scan, it pulls every chat's history straight from the API, so you're not exporting conversations one at a time. Run it again any time to catch up - already-stored messages are skipped.
+
+**Completeness note:** a linked device only has what WhatsApp has synced to it, which depends on the "Message history" option chosen on the phone when you linked this device. Messages from before that window, or from chats never opened on this device, won't be available here regardless.
+
+## Setup
 
 ```bash
-# 1. In WhatsApp: open a chat > Export chat > Without media
-python3 wa_assistant.py learn "WhatsApp Chat with Aisha.txt" --me "Your Name"
-python3 wa_assistant.py chat                      # paste a message, pick 1-5 or "r <your own reply>"
-python3 wa_assistant.py suggest "are you free tonight?"
-python3 wa_assistant.py stats
+npm install whatsapp-web.js qrcode-terminal      # Node 18+
 
-# 2. Optional live mode (Node 18+)
-npm install whatsapp-web.js qrcode-terminal
-node wa_bridge.js --dry-run                       # look first; add --groups for group chats
-node wa_bridge.js
+node wa_sync.js                  # scan the QR code once; pulls your chat history in
+python3 wa_assistant.py stats    # see what it learned
+
+node wa_bridge.js                # live: ranked replies in your terminal, nothing sent without your OK
 ```
 
-What gets saved: wa_data/messages.txt holds every imported message, with repeat imports skipped. wa_data/patterns.txt lists each incoming pattern with the replies you gave and their counts and percentages.
+Useful flags: `wa_sync.js --groups` / `--chat "name"` / `--limit 1000`; `wa_bridge.js --dry-run` (show suggestions only, never sends/saves/notifies) / `--groups`.
 
-How ranking works:
+Both Node scripts share one saved session (`.wwebjs_auth/`) - whichever you run first shows the QR code, the other just connects.
 
-Grouping: wording variants collapse into one pattern ("Hiii", "hey" and "Hello!" all become hi).
-Pairing: your first message after theirs counts as the reply, if sent within 12 hours.
-Matching: a message is matched to an exact pattern if you've seen it at least twice, otherwise to similar patterns (70%+ match), otherwise to your most common replies overall.
-Stars: they combine share and amount of evidence, so a reply you've used once can't get 5 stars.
-Learning: every reply you pick or type is saved back.
+## Notification strategy
 
-Things to know:
+A terminal only notifies you if you're looking at it, so `wa_notify.js` layers three channels and three rules on top of `wa_bridge.js`:
 
-Account risk: whatsapp-web.js is unofficial, and its README says WhatsApp doesn't allow unofficial clients, so blocking is possible. That's why the bridge never sends without your pick, and --dry-run sends nothing. A spare number is safer.
-The live link may need fixing: the library breaks whenever WhatsApp Web changes, so expect to update the package or adjust the script on a real run.
-Clipboard: copying your chosen reply is best-effort, and I couldn't test macOS or Windows. If it fails, the reply is just printed.
-Python version: it's written for Python 3.8+ with no dependencies, but I only had 3.12 to test on.
-Privacy: wa_data/ holds your chats, including other people's messages, as plain text. Keep it out of git and cloud sync.
-Best results: start with 1:1 chats. In groups, your reply is paired with the last message from anyone.
-Existing files: the outputs folder already had older files (README.md, whatsapp_cloud_bot.py and others) that I left alone.
+**Channels**
+- **Log** (always on) - every notification is appended to `wa_data/notifications.log`. Free, zero-config, and what `digest()` reads.
+- **Desktop** (on by default) - a native OS notification (`notify-send` / `osascript` / a PowerShell toast). No GUI available (headless box, SSH, container)? Falls back to a terminal bell + boxed text, so you still notice.
+- **Telegram** (opt-in) - reaches you away from the terminal. Message your own bot once (create one with [@BotFather](https://t.me/BotFather)), then set `WA_TG_TOKEN` and `WA_TG_CHAT_ID`.
 
-WhatsApp's architecture means there's no API, setting, or script that reads an account's messages without either the one-time QR link (which is the account owner's explicit authorization for a device to decrypt the account's messages) or the account owner's own chat export. Even WhatsApp's official Business API — the one route with no QR code — substitutes a different authorization step (a verified business account + API token), not no authorization at all. Any way to skip that step would mean compromising WhatsApp's servers or installing hidden monitoring software on someone's phone, which isn't something I'll build. This applies regardless of whose account it is — I can't verify ownership claims, and the capability itself is what matters.
+**Rules**
+- **Cooldown** - at most one push per chat per `WA_NOTIFY_COOLDOWN` seconds (default 30); messages inside that window are folded into the log instead of each firing separately.
+- **Quiet hours** (`WA_QUIET_HOURS="23:00-07:00"`, default off) - desktop/Telegram go silent in that local-time window; still logged, still shown in the terminal, just queued for the next `digest()`.
+- **Escalation** - if a message shown in the terminal still has no reply after `WA_NOTIFY_ESCALATE` minutes (default 10; `0` disables it), a reminder goes out on Telegram only, in case you stepped away.
 
-Added "without manual export" half for real: once you've linked your own account (the one unavoidable QR scan), everything after that is now fully automatic — no clicking "Export Chat" per conversation.
+**Config** (env vars, all optional):
 
 ```
-wa_assistant.py — unchanged core, plus a new import-json command so structured data from the API can feed the same learning pipeline.
-wa_client.js — shared connection bootstrap (QR/auth/ready handling) used by both scripts below, so you only ever scan once.
-wa_sync.js — new. After the one link, pulls message history directly from WhatsApp's API for every chat, no per-chat export needed. I found (via current GitHub issues) that the library's fetchMessages is known to hang or misbehave with very large/unlimited limits, so this uses a moderate default (300/chat, configurable) plus a 25-second per-chat timeout so one bad chat can't freeze the whole run. Tested against a stub covering a hanging chat and a failing chat — both are skipped cleanly, idempotent re-runs add 0 duplicates.
-wa_notify.js — the notification strategy: an always-on local log, desktop notifications (with a terminal-bell/box fallback when no OS notifier exists, e.g. headless boxes), and optional Telegram push for when you're away. Rules on top: per-chat cooldown (folds rapid-fire messages instead of spamming), quiet hours, and an escalation watchdog that pings Telegram if a message sits unanswered past a threshold. Unit-tested the quiet-hours boundary logic, the Telegram request builder, and a real local HTTPS round-trip (success/error/unreachable cases) — all handled without crashing.
-wa_bridge.js — refactored onto wa_client.js, now fires a notification and arms the escalation timer on every incoming message. Verified end-to-end against the stub: notifications fire and log correctly, --dry-run produces zero notifications and zero writes, and group/own/status messages are still filtered out correctly.
+WA_NOTIFY=off              disable everything except the log
+WA_NOTIFY_DESKTOP=off      disable just the desktop channel
+WA_TG_TOKEN=...            Telegram bot token
+WA_TG_CHAT_ID=...          Telegram chat id to push to
+WA_QUIET_HOURS=23:00-07:00
+WA_NOTIFY_COOLDOWN=30      seconds
+WA_NOTIFY_ESCALATE=10      minutes (0 = off)
 ```
+
+```bash
+node wa_notify.js test      # send one test notification through every enabled channel
+node wa_notify.js digest    # summarize the log since 24h ago
+```
+
+A notification failure (bad token, offline, no OS notifier) only ever logs a line to the console - it can't crash message handling.
+
+## Troubleshooting
+
+**"Python was not found; run without arguments to install from the Microsoft Store..."** This is Windows, not this project: `python`/`python3` are stub commands that print this when no real Python resolves under those exact names, even if Python is installed - just as `py`, or in a folder not on PATH. `wa_sync.js`/`wa_bridge.js` now try `py -3`, `python`, and `python3` in turn (via `wa_python.js`) and use whichever actually reports a usable Python 3.8+, so this is usually already fixed. If none of the three work, the scripts now say so plainly and point you to python.org or to setting `WA_PYTHON` to the full path of a working interpreter (e.g. `C:\Users\you\AppData\Local\Programs\Python\Python312\python.exe`) - re-open your terminal after installing, since PATH changes don't apply to already-open windows.
+
+## Other things worth knowing
+
+- **Account risk**: `whatsapp-web.js` is an unofficial client; WhatsApp doesn't allow these and the account you link can be blocked. A spare number is safer than your main one. `wa_sync.js` paces its requests between chats for the same reason.
+- **`wa_sync.js` limits are deliberate**: the library's history fetch is known to hang or misbehave with very large/unlimited limits, so this uses a moderate per-chat default (300, raise with `--limit`) plus a timeout so one bad chat can't block the rest.
+- **Fragile dependency**: `whatsapp-web.js` breaks whenever WhatsApp changes its web client internals. Expect to update the package (or switch to whichever fork is active) after a run stops working.
+- **Privacy**: `wa_data/` holds your messages, including other people's, as plain text. Keep it out of git and cloud sync.
+- **Clipboard copy** (in `wa_assistant.py chat`) is best-effort and untested on macOS/Windows; if it fails, the reply is just printed.

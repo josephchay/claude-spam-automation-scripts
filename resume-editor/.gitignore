@@ -1,0 +1,8 @@
+__pycache__/
+build/
+
+.resume-editor/
+
+*.json
+*.pdf
+*.preamble.tex

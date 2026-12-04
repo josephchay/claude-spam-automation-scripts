@@ -1,0 +1,1455 @@
+\documentclass[10pt, letterpaper]{article}
+
+% Packages:
+\usepackage[
+    ignoreheadfoot,
+    top=2.0cm,
+    bottom=2.0cm,
+    left=2.0cm,
+    right=2.0cm,
+    footskip=1.0cm,
+]{geometry}
+\usepackage{titlesec}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage[dvipsnames]{xcolor}
+\definecolor{primaryColor}{RGB}{0, 79, 144}
+\usepackage{enumitem}
+\usepackage{fontawesome5}
+\usepackage{amsmath}
+\usepackage[
+    pdftitle={Joseph Emmanuel Chay Huan Qin's CV},
+    pdfauthor={Joseph Emmanuel Chay Huan Qin},
+    pdfcreator={LaTeX with RenderCV},
+    colorlinks=true,
+    urlcolor=primaryColor,
+    linkcolor=black,
+    breaklinks=true
+]{hyperref}
+\usepackage{fancyhdr}
+\usepackage{calc}
+\usepackage{bookmark}
+\usepackage{lastpage}
+\usepackage{changepage}
+\usepackage{paracol}
+\usepackage{ifthen}
+\usepackage{needspace}
+\usepackage{iftex}
+\usepackage{paracol}
+\footnotelayout{m}
+
+\ifPDFTeX
+    \input{glyphtounicode}
+    \pdfgentounicode=1
+    \usepackage[utf8]{inputenc}
+    \usepackage{lmodern}
+\fi
+
+\AtBeginEnvironment{adjustwidth}{\partopsep0pt}
+\setcounter{secnumdepth}{0}
+\setlength{\parindent}{0pt}
+\setlength{\topskip}{0pt}
+\setlength{\columnsep}{0cm}
+
+% --- Footer Redefinition ---
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot[C]{\color{gray}\textit{\small Joseph Emmanuel Chay Huan Qin}}
+\fancyfoot[R]{\color{gray}\textit{\small \thepage}}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+% ---------------------------
+
+% Optimal spacing: ensures section titles stay with minimum content while allowing natural breaks
+\titleformat{\section}{\needspace{4\baselineskip}\bfseries\large}{}{0pt}{}[\vspace{1pt}\titlerule]
+\titlespacing{\section}{-1pt}{0.3cm}{0.2cm}
+
+\renewcommand\labelitemi{$\circ$}
+\newenvironment{highlights}{
+    \begin{itemize}[
+        topsep=0.10cm,
+        parsep=0.10cm,
+        partopsep=0pt,
+        itemsep=0pt,
+        leftmargin=0.4cm + 10pt
+    ]
+}{
+    \end{itemize}
+}
+\newenvironment{onecolentry}{
+    \begin{adjustwidth}{0.2cm + 0.00001cm}{0.2cm + 0.00001cm}
+}{
+    \end{adjustwidth}
+}
+% The date column sizes itself to the date's natural width, so a long date
+% grows leftwards (taking room from the title column) instead of wrapping.
+% paracol insets every column by the surrounding list's margins, so that inset
+% (\textwidth - \linewidth) is added to the measured width.
+\newlength{\datecolwidth}
+\newenvironment{twocolentry}[2][]{
+    \onecolentry
+    \def\secondColumn{#2}
+    \settowidth{\datecolwidth}{\ignorespaces\secondColumn\unskip}
+    \addtolength{\datecolwidth}{\textwidth}
+    \addtolength{\datecolwidth}{-\linewidth}
+    \setcolumnwidth{\fill, \datecolwidth}
+    \begin{paracol}{2}
+}{
+    \switchcolumn \raggedleft \mbox{\ignorespaces\secondColumn\unskip}
+    \end{paracol}
+    \endonecolentry
+}
+\newenvironment{header}{
+    \setlength{\topsep}{0pt}\par\kern\topsep\centering\linespread{1.5}
+}{
+    \par\kern\topsep
+}
+
+% Environment for project entries - prevents splitting while allowing natural page breaks
+\newenvironment{projectentry}{
+    \needspace{2.5\baselineskip}
+}{
+}
+
+% Environment for first entry after section - minimal space since section already reserves space
+\newenvironment{firstprojectentry}{
+    \needspace{2\baselineskip}
+}{
+}
+
+\let\hrefWithoutArrow\href
+\renewcommand{\href}[2]{\hrefWithoutArrow{#1}{\ifthenelse{\equal{#2}{}}{ }{#2 }\raisebox{.15ex}{\footnotesize \faExternalLink*}}}
+
+\begin{document}
+    \newcommand{\AND}{\unskip
+        \cleaders\copy\ANDbox\hskip\wd\ANDbox
+        \ignorespaces
+    }
+    \newsavebox\ANDbox
+    \sbox\ANDbox{}
+
+    \begin{header}
+        \textbf{\fontsize{24 pt}{24 pt}\selectfont JOSEPH CHAY}
+
+        \vspace{0.3cm}
+
+        \normalsize
+        \kern 0.25cm%
+        \mbox{{\color{black}\footnotesize\faPhone*}\hspace*{0.13cm}(+60) 16-313-9132}%
+        \kern 0.25cm%
+        \AND%
+        \kern 0.25cm%
+        \mbox{\hrefWithoutArrow{https://wa.me/itbejoe}{\color{black}{\footnotesize\faWhatsapp}\hspace*{0.13cm}wa.me/itbejoe}}%
+        \kern 0.25cm%
+        \AND%
+        \kern 0.25cm%
+        \mbox{\hrefWithoutArrow{mailto:josephemmanuelchay@gmail.com}{\color{black}{\footnotesize\faEnvelope[regular]}\hspace*{0.13cm}josephemmanuelchay@gmail.com}}%
+        \kern 0.25cm%
+        \AND%
+        \kern 0.25cm%
+        \mbox{\hrefWithoutArrow{https://my.linkedin.com/in/josephchay}{\color{black}{\footnotesize\faLinkedinIn}\hspace*{0.13cm}linkedin.com/in/josephchay}}%
+        \kern 0.25cm%
+        \AND%
+        \kern 0.25cm%
+        \mbox{\hrefWithoutArrow{https://github.com/josephchay}{\color{black}{\footnotesize\faGithub}\hspace*{0.13cm}github.com/josephchay}}%
+        \kern 0.25cm%
+        \AND%
+        \kern 0.25cm%
+        \mbox{\hrefWithoutArrow{https://facebook.com/josephechay}{\color{black}{\footnotesize\faFacebook}\hspace*{0.13cm}facebook.com/josephechay}}%
+        \kern 0.25cm%
+    \end{header}
+
+    % PROFESSIONAL EXECUTIVE (SUMMARY)
+    % This section should maintain in the viewpoint of a professional and cuthroat technologist
+    \section{Profiling Perspectives}
+
+    \begin{firstprojectentry}
+        \begin{onecolentry}
+            % Computer Science with Artificial Intelligence graduate and a Diploma holder in Information and Communication Technology with Software Engineering, 
+            % bringing a strong passion and well-developed expertise in building intelligent, scalable systems that solve real-world problems. My skill set spans machine learning, 
+            % reinforcement learning, deep learning, NLP, computer vision, object detection, image processing, robotics automation, and data engineering, 
+            % supported by solid foundations in software engineering, cloud computing, and distributed systems. 
+            % \vspace{0.3cm}
+
+            % Worked on simple projects in university involving intelligent agents, robotics, object detection, RAG-based systems, chatbot agents, and large-scale data pipelines. 
+            % My knowledge and hands-on expertise position me to contribute across industries such as healthcare (medical imaging, AI diagnostics), 
+            % finance (fraud detection, predictive analytics), e-commerce (personalization, recommendation systems), 
+            % % legal tech (semantic search, document understanding), 
+            % % smart manufacturing (process automation, predictive maintenance), 
+            % software engineering (web development, mobile app development, 
+            % API integration, database design and management, cloud deployment).
+            % % and EdTech (intelligent tutoring systems, adaptive learning platforms). 
+            % % Extremely passionate about the convergence of AI and Web3, particularly in areas like smart contract analytics, blockchain anomaly detection, and DAO optimization. 
+            % \vspace{0.3cm}
+
+            % Beyond software development, I carry great communication skills and motivation to work with people, including team buildings. Spoken roles interest me as it builds
+            % understanding and trust between people indulging clients into the products. 
+            % \vspace{0.3cm}
+
+            % Beyond software development, I bring a strong aptitude for systems monitoring and technical troubleshooting, skills that translate directly into overseeing equipment-dependent environments. 
+            % My background in computer vision and object detection gives me a practical understanding of how CCTV and surveillance systems function at a technical level, allowing me to quickly identify 
+            % malfunctions, blind spots, or synchronization issues rather than treating such equipment as a black box. Similarly, my experience with API integration, database design, and access control 
+            % logic in software projects provides a solid foundation for handling access card programming, entry/exit system synchronization, and coordination with equipment service providers when 
+            % technical issues arise. \vspace{0.3cm}
+
+            % My data engineering background also lends itself naturally to operational improvement initiatives. I am accustomed to building structured processes for collecting, organizing, and analyzing 
+            % data to identify patterns and inefficiencies, an approach that applies directly to daily checklist audits, incident tracking, and reporting on recurring equipment or operational issues. 
+            % I take a methodical, detail-oriented approach to routine inspections and follow-ups, ensuring outstanding issues are properly logged, escalated, and resolved rather than overlooked. \vspace{0.3cm}
+
+            % I also value cross-functional coordination and clear communication, having worked on projects that required close collaboration with different teams and stakeholders to deliver reliable, 
+            % functioning systems. I am comfortable liaising with contractors, service providers, and internal departments to ensure repair works and operational standards are met, and I am equally 
+            % capable of addressing queries from shoppers or new users with patience and professionalism. I see this role as an opportunity to apply a technically grounded, systematic mindset to 
+            % day-to-day car park operations while contributing to continuous improvement of processes and equipment reliability.
+            % \vspace{0.3cm}
+
+            Technology by far sectoring the whole world through enhancements, opportunitize innovations in every economical domains.
+            This instrument overabused in achievements by various artificial and machine intelligences is majorly diminished only in image,
+            which such mere toolsets treated definitively yet producing superficial outcomes incomparable with areas of non-automations.
+            End-of-line services fear pending replacement stir methods to persuasive genuinity.
+            % Of one manifested heavily in designs and full-stack development anchored in repetitive varying templates.
+            Socialistic artistry forseeably the next necessary state-of-the-art, after generative models of text, image, audio, video, especially music pioneered timedlined my graduation were researched popularized.
+            Macro-research on quantum, physics, mechanics, neural networks, mathematics, biochemistry are my standard quality and should be the. 
+            In that, algorithmic programming is plugged into and expanded, also from where is essentialized.
+            Designs, and application architectures and developments have interests above anchored templates and repetitions.
+            Beyond education, projects, and work experience, motivated communications allow potential contributions to given beings, subjects, and objects.
+        \end{onecolentry}
+    \end{firstprojectentry}
+
+    % RECOMMENDATIONS & REFERENCES
+    \section{Recommendations \& References\protect\footnotemark}
+    \footnotetext{Provision of letters of referrals and recommendations available upon request.}
+
+    \begin{onecolentry}
+        \begin{highlights}
+            \item \textbf{Professor Dr. Tan Chye Cheah}
+            \item \textbf{Professor Dr. Simon Lau Boung Yew}
+        \end{highlights}
+    \end{onecolentry}
+
+    % INDUSTRIAL EXPERIENCES
+    \section{Industrial Experiences}
+    
+    \subsection*{\textit{Malaysia}}
+
+    % \begin{firstprojectentry}
+    % \begin{twocolentry}{
+    %     \textit{19\textsuperscript{th} Sep 2026 -- 22\textsuperscript{nd} Sep 2026}
+    % }
+    %     \textbf{Shopee SPX Courier Kundang Hub, Rawang}
+
+    %     \textit{Parcel Delivery Driver, Full-Time}
+    % \end{twocolentry}
+    % \vspace{0.10cm}
+    % \begin{onecolentry}
+    %     \begin{highlights}
+    %         \item Delivered +100 parcels to customers across households
+    %         \item Collected POD signatures and photos for every delivered
+    %     \end{highlights}
+    % \end{onecolentry}
+    % \end{firstprojectentry}
+
+    % \vspace{0.4cm}
+
+    \begin{firstprojectentry}
+    \begin{twocolentry}{
+        \textit{March 2023 -- 12\textsuperscript{th} June 2023}
+    }
+        \textbf{IPS Software Sdn. Bhd.}
+    \end{twocolentry}
+    \end{firstprojectentry}
+
+    \begin{projectentry}
+    \begin{twocolentry}{
+        \textit{}
+    }
+        \textit{Software Developer, Contract Full-Time}
+    \end{twocolentry}
+    \vspace{0.10cm}
+    \begin{onecolentry}
+        \begin{highlights}
+            % \item Mentored 7 interns, improving team productivity by 20\%
+            \item Mentored interns, increasing team productivity
+            % \item Managed projects generating over RM5 million in annual revenue
+            % \item Responsive web and mobile applications for enterprise clients
+            \item Web reponsives and mobile applications
+            % \item Designed and maintained POS systems infrastructure
+            \item Designed, modified, and maintained applications
+            \item Third-party APIs; RESTful Postman (cross-platform functionality)
+            % \item Payment gateway solutions with MasterCard and Visa
+        \end{highlights}
+    \end{onecolentry}
+    \end{projectentry}
+
+    % \vspace{0.2cm}
+
+    % \begin{projectentry}
+    % \begin{twocolentry}{
+    %     \textit{}
+    % }
+    %     \textit{AI Developer}
+    % \end{twocolentry}
+    % \vspace{0.10cm}
+    % \begin{onecolentry}
+    %     \begin{highlights}
+    %         \item BERT-based chatbot with style transfers
+    %         \item CNN-based facial recognition for POS
+    %         \item YOLO-based real-time document forgery detection
+    %         \item GAN architecture for customer behavior segmentation
+    %         \item RNN-based anomaly detection for transaction patterns
+    %         \item ResNet-based biometric verification system
+    %     \end{highlights}
+    % \end{onecolentry}
+    % \end{projectentry}
+
+    \vspace{0.4cm}
+
+    \begin{projectentry}
+    \begin{twocolentry}{
+        \textit{Dec 2022 -- Feb 2023}
+    }
+        \textbf{Spectrum Edge Sdn. Bhd., Solaris Dutamas}
+
+        \textit{Cybersecurity Developer, Internship}
+    \end{twocolentry}
+    \vspace{0.10cm}
+    \begin{onecolentry}
+        \begin{highlights}
+            % \item Technical Solutionist for Fortinet, A10, and InfoBlox solutions
+            \item Security POC projects for client environments
+            % \item Implemented and maintained enterprise network security solutions
+            \item Firewall rules configuration and security policies
+            \item Scripts (Python to CSV; vice-versa) on Fortinet configuration conversions
+            % \item Intrusion detection / prevention systems (IDS/IPS)
+            % \item PEN testing software and technical processes
+            % \item Coordinated with stakeholders on project deliverables
+        \end{highlights}
+    \end{onecolentry}
+    \end{projectentry}
+    
+    \vspace{0.4cm}
+    
+    \begin{projectentry}
+    \begin{twocolentry}{
+        \textit{2-3 mos 2020}
+    }
+        \textbf{Sims Jewellery Sdn. Bhd., IOI Mall Puchong}
+
+        \textit{Jewellery and Gold Sales Assistant, Part-Time}
+    \end{twocolentry}
+    \vspace{0.10cm}
+    \begin{onecolentry}
+        \begin{highlights}
+            \item Assisted in selecting and purchasing items
+            \item Maintained knowledge of current jewellery trends and gold prices
+            \item Managed inventory and restocked display cases with scrupulity
+        \end{highlights}
+    \end{onecolentry}
+    \end{projectentry}
+
+    % EDUCATION
+    \section{Education}
+
+    \begin{firstprojectentry}
+    \begin{twocolentry}{
+        \textit{}
+    }
+        \textbf{University of Nottingham}
+    \end{twocolentry}
+    \end{firstprojectentry}
+
+    % \begin{projectentry}
+    % \begin{twocolentry}{
+    %     \textit{Sep 2025 -- March 2026}
+    % }
+    %     \textit{PhD. Computer Science}
+    % \end{twocolentry}
+    % \vspace{0.10cm}
+    % \begin{onecolentry}
+    %     \begin{highlights}
+    %         \item Research Focus: Quantum Computing, Neural Networks, Deep Learning
+    %         \item Access: \hrefWithoutArrow{https://github.com/josephchay/phd-proposal/blob/main/multi-qubit-rgb-encoding-architecture-proposal.pdf}{Research Proposal}, \hrefWithoutArrow{https://github.com/josephchay/seqnn-superpixel-encoding/tree/develop}{Code \& Experiments}
+    %         \item Supervisors: Professor Dr. Tan Chye Cheah
+    %         \item Co-supervisors: Professor Dr. Tomas Maul, Professor Dr. Simon Lau Boung Yew
+    %         \item \textbf{(withdrew with no formal submissions following health conditions)}
+    %     \end{highlights}
+    % \end{onecolentry}
+    % \end{projectentry}
+
+    % \vspace{0.2cm}
+
+    \begin{projectentry}
+    \begin{twocolentry}{
+        \textit{Sep 2023 -- Jul 2025}
+    }
+        \textit{BSc (Hons). Computer Science with Artificial Intelligence}
+    \end{twocolentry}
+    \vspace{0.10cm}
+    \begin{onecolentry}
+        \begin{highlights}
+            \item Granted direct Year 2 entry due to diploma qualification
+            \item (contain academic misconducts)
+            % \item WAM: 76\% (First Class Honours with Distinction)
+            % \item WAM: 76\% (First Class Honours)
+            \item WAM: 76\%
+        \end{highlights}
+    \end{onecolentry}
+    \end{projectentry}
+
+    \vspace{0.2cm}
+
+    \begin{projectentry}
+    \begin{twocolentry}{
+        \textit{Dec 2020 -- Mar 2023}
+    }
+        \textbf{Asia Pacific University of Technology and Innovation}
+
+        \textit{Dip. Information and Communication Technology with Software Engineering}
+    \end{twocolentry}
+    \vspace{0.10cm}
+    \begin{onecolentry}
+        \begin{highlights}
+            \item (contain academic misconducts)
+            \item CGPA: 3.89/4.00
+        \end{highlights}
+    \end{onecolentry}
+    \end{projectentry}
+
+    \vspace{0.2cm}
+
+    \begin{projectentry}
+    \begin{twocolentry}{
+        \textit{Sep 2017 -- Nov 2020}
+    }
+        \textbf{Regent International School}
+
+        \textit{IGCSE}
+    \end{twocolentry}
+    \vspace{0.10cm}
+    \begin{onecolentry}
+        \begin{highlights}
+            \item Grades: 3A*, 5A, 2B
+        \end{highlights}
+    \end{onecolentry}
+    \end{projectentry}
+
+    \vspace{0.2cm}
+
+    \begin{projectentry}
+    \begin{twocolentry}{
+        \textit{Sep 2016 -- Aug 2017}
+    }
+        \textbf{RightBridge Academy}
+
+        \textit{IGCSE Programme (Foundation Year)}
+    \end{twocolentry}
+    \vspace{0.10cm}
+    \begin{onecolentry}
+        \begin{highlights}
+            \item Completed first year of IGCSE studies
+        \end{highlights}
+    \end{onecolentry}
+    \end{projectentry}
+    
+    \vspace{0.2cm}
+
+    \begin{projectentry}
+    \begin{twocolentry}{
+        \textit{Jan 2011 - Sep 2016}
+    }
+        \textbf{SJK(C) Yak Chee, Puchong}
+
+        \textit{UPSR}
+    \end{twocolentry}
+    \vspace{0.10cm}
+    \begin{onecolentry}
+        \begin{highlights}
+            \item Completed primary school education with examinations
+            \item (pursued O-levels prior to completing UPSR)
+        \end{highlights}
+    \end{onecolentry}
+    \end{projectentry}
+
+    % HONOURS & AWARDS
+    \section{Honours \& Awards}
+
+    % \begin{firstprojectentry}
+    %     \begin{twocolentry}{\textit{Jul 2025}}
+    %         \textbf{Best Final Year Project (1\textsuperscript{st} Runner-Up), Final Year Dissertation}
+    %     \end{twocolentry}
+    % \end{firstprojectentry}
+
+    % \begin{projectentry}
+    %     \begin{twocolentry}{\textit{Apr 2024}}
+    %         \textbf{Best Industry Project (Top 5), Software Engineering Group Project}\footnote{Awarded during the closing ceremony of the open demonstration day for our project, \textit{Smart Fridge}.}
+    %     \end{twocolentry}
+    % \end{projectentry}
+
+    \begin{firstprojectentry}
+        \begin{twocolentry}{\textit{May 2020}}
+            \textbf{ABRSM Piano Grade 8 Music Theory, Passed}
+        \end{twocolentry}
+    \end{firstprojectentry}
+
+    \begin{projectentry}
+        \begin{twocolentry}{\textit{Dec 2019}}
+            \textbf{Deputy Head Prefect, Regent International School}
+        \end{twocolentry}
+    \end{projectentry}
+
+    \begin{projectentry}
+        \begin{twocolentry}{\textit{Jul 2019}}
+            \textbf{ABRSM Piano Grade 8 Piano Practical, Passed with Distinction}
+        \end{twocolentry}
+    \end{projectentry}
+
+    \begin{projectentry}
+        \begin{twocolentry}{\textit{Dec 2018}}
+            \textbf{Head Prefect, Regent International School}
+        \end{twocolentry}
+    \end{projectentry}
+
+    % CLIENT PROJECTS
+    % \section{Client Projects}
+
+    % \begin{firstprojectentry}
+    % \begin{twocolentry}{
+    %     \textit{Jun 2024 -- May 2025}
+    % }
+    %     \textbf{Yamaha \& Bentley Music Synthesis AI, TTM \& L2S Generation}
+    % \end{twocolentry}
+    % \vspace{0.10cm}
+    % \begin{onecolentry}
+    %     \textit{Machine Learning, Generative Modelling, Diffusion Frameworks, Text-to-Music, Lyric-to-Song}
+    %     \begin{highlights}
+    %         \item Stack: PyTorch, Latent Diffusion, U-Nets, Fourier Transforms, Mel Spectrograms
+    %         \item Access: \hrefWithoutArrow{https://github.com/Soundsation/pipeline/}{Code}, \hrefWithoutArrow{https://josephchay.github.io/soundsation.github.io/}{Demo}, \hrefWithoutArrow{https://josephchay.github.io/graduation-songs/}{Demo 2}, \hrefWithoutArrow{https://github.com/Soundsation/documentation/tree/main}{Thesis Paper}
+    %     \end{highlights}
+    % \end{onecolentry}
+    % \end{firstprojectentry}
+
+    % \begin{projectentry}
+    % \begin{twocolentry}{
+    %     \textit{Mar 2024 -- Jun 2024}
+    % }
+    %     \textbf{Vixta Fashion Studio, Malaysian Fashion Designer Studio}
+    % \end{twocolentry}
+    % \vspace{0.10cm}
+    % \begin{onecolentry}
+    %     \textit{Concept, Design. Portfolio, Micro Interactions, Deployment}
+    %     \begin{highlights}
+    %         \item Stack: VueJS, TailwindCSS, Yarn, Framer Motion, GSAP
+    %         \item Access: \hrefWithoutArrow{https://github.com/josephchay/vixta-fashion-studio}{Code}, \hrefWithoutArrow{https://vixta.netlify.app/}{Demo}
+    %     \end{highlights}
+    % \end{onecolentry}
+    % \end{projectentry}
+
+    % \begin{projectentry}
+    % \begin{twocolentry}{
+    %     \textit{Feb 2024 -- May 2024}
+    % }
+    %     \textbf{Jessica Bauer Conte, YouTuber and Vlogger}
+    % \end{twocolentry}
+    % \vspace{0.10cm}
+    % \begin{onecolentry}
+    %     \textit{Concept, Design, Portfolio, Micro Interactions, Deployment}
+    %     \begin{highlights}
+    %         \item Stack: VueJS, TailwindCSS, Yarn, Framer Motion, GSAP
+    %         \item Access: \hrefWithoutArrow{https://github.com/josephchay/jessica-conte-folio}{Code}, \hrefWithoutArrow{https://jess-conte.netlify.app/}{Demo}
+    %     \end{highlights}
+    % \end{onecolentry}
+    % \end{projectentry}
+    
+    % CLIENT PROJECTS
+    \section{Client Projects}
+
+    \begin{firstprojectentry}
+    \begin{twocolentry}{
+        \textit{Sep 2024}
+    }
+        \textbf{Lotus Wellness Titan, Energy Supplements}
+    \end{twocolentry}
+    \vspace{0.10cm}
+    \begin{onecolentry}
+        \textit{Product Portfolio, Product Marketing, Landing Page}
+        \begin{highlights}
+            \item Stack: HTML, CSS, JavaScript
+            \item Access: \hrefWithoutArrow{https://github.com/josephchay/lotus-wellness-titan-landing-page}{Code \& Demo}
+        \end{highlights}
+    \end{onecolentry}
+    \end{firstprojectentry}
+
+    % EXPERIMENTS
+    \section{Experiments}
+
+    \begin{firstprojectentry}
+    \begin{twocolentry}{
+        \textit{Nov 2026}
+    }
+        \textbf{Automation Scripts (Claude), AI Spam}
+    \end{twocolentry}
+    \vspace{0.10cm}
+    \begin{onecolentry}
+        \textit{Automation Scripts, Toolkits}
+        \begin{highlights}
+            \item Contents: Multiple automation scripts for various tasks
+            \item Access: \hrefWithoutArrow{https://github.com/josephchay/claude-spam-automation-scripts}{Code}
+        \end{highlights}
+    \end{onecolentry}
+    \end{firstprojectentry}
+
+    \begin{projectentry}
+    \begin{twocolentry}{
+        \textit{Nov 2026}
+    }
+        \textbf{Quantum Computing Research Audits (Google Gemini), AI Spam}
+    \end{twocolentry}
+    \vspace{0.10cm}
+    \begin{onecolentry}
+        \textit{Quantum Computing, Research Analysis, Research Proposals}
+        \begin{highlights}
+            \item Contents: Prompt Scripts
+            \item Access: \hrefWithoutArrow{https://github.com/josephchay/gemini-spam-quantum-computing-research-proposals}{Prompt PDFs}
+        \end{highlights}
+    \end{onecolentry}
+    \end{projectentry}
+    
+    \begin{projectentry}
+    \begin{twocolentry}{
+        \textit{Nov 2026}
+    }
+        \textbf{Music and Song Generation (Suno AI), AI Spam}
+    \end{twocolentry}
+    \vspace{0.10cm}
+    \begin{onecolentry}
+        \textit{Artificial Musics, Artificial Songs, Playlist UI}
+        \begin{highlights}
+            \item Access: \hrefWithoutArrow{https://github.com/josephchay/suno-ai-spam}{Code} 
+            % \item \textit{Disclosure: Extracted for repurposing from FYP 2025 incorporating plagiarised references and uncontributed borrowed codebases.}
+        \end{highlights}
+    \end{onecolentry}
+    \end{projectentry}
+
+    \begin{projectentry}
+    \begin{twocolentry}{
+        \textit{Nov 2026}
+    }
+        \textbf{Automation Scripts (Google Gemini), AI Spam}
+    \end{twocolentry}
+    \vspace{0.10cm}
+    \begin{onecolentry}
+        \textit{Automation Scripts, Toolkits}
+        \begin{highlights}
+            \item Contents: Code files of multiple extensions, Prompt Scripts
+            \item Access: \hrefWithoutArrow{https://github.com/josephchay/gemini-spam-automation-scripts}{Code files \& Prompt PDFs}
+        \end{highlights}
+    \end{onecolentry}
+    \end{projectentry}
+
+    \begin{projectentry}
+    \begin{twocolentry}{
+        \textit{Sep 2026}
+    }
+        \textbf{Games (Claude), AI Spam}
+    \end{twocolentry}
+    \vspace{0.10cm}
+    \begin{onecolentry}
+        \textit{Games, Game Development, Game Design, Game Replica}
+        \begin{highlights}
+            \item Contents: Multiple folders of games
+            \item Access: \hrefWithoutArrow{https://github.com/josephchay/claude-spam-games}{Code}
+        \end{highlights}
+    \end{onecolentry}
+    \end{projectentry}
+
+    \begin{projectentry}
+    \begin{twocolentry}{
+        \textit{Aug 2026}
+    }
+        \textbf{UX Designs (Anthropic Claude), AI Spam}
+    \end{twocolentry}
+    \vspace{0.10cm}
+    \begin{onecolentry}
+        \textit{Matter Study Instruments, UX}
+        \begin{highlights}
+            \item Stack: JavaScript, CSS, HTML
+            \item Access: \hrefWithoutArrow{https://github.com/josephchay/claude-spam-ux}{Code}
+        \end{highlights}
+    \end{onecolentry}
+    \end{projectentry}
+    
+    % PERSONAL PROJECTS
+    \section{Personal Projects}
+
+    \begin{firstprojectentry}
+    \begin{twocolentry}{
+        \textit{Nov 2026}
+    }
+        \textbf{Scroll, Worthy Collection}
+    \end{twocolentry}
+    \vspace{0.10cm}
+    \begin{onecolentry}
+        \textit{Locomotive Scroll, Scrolltrigger, Lenis Scroll, Mention-worthy, Projects}
+        \begin{highlights}
+            \item Access: \hrefWithoutArrow{https://github.com/josephchay/scroll-worthy}{List}
+        \end{highlights}
+    \end{onecolentry}
+    \end{firstprojectentry}
+    
+    \begin{projectentry}
+    \begin{twocolentry}{
+        \textit{Nov 2026}
+    }
+        \textbf{Framer Motion, Worthy Collection}
+    \end{twocolentry}
+    \vspace{0.10cm}
+    \begin{onecolentry}
+        \textit{Framer Motion, Framer, Mention-worthy, Projects}
+        \begin{highlights}
+            \item Access: \hrefWithoutArrow{https://github.com/josephchay/framermotion-worthy}{List}
+        \end{highlights}
+    \end{onecolentry}
+    \end{projectentry}
+    
+    \begin{projectentry}
+    \begin{twocolentry}{
+        \textit{Nov 2026}
+    }
+        \textbf{GitHub Users, Worthy Collection}
+    \end{twocolentry}
+    \vspace{0.10cm}
+    \begin{onecolentry}
+        \textit{GitHub Users, Mention-worthy, Projects}
+        \begin{highlights}
+            \item Access: \hrefWithoutArrow{https://github.com/josephchay/github-users-worthy}{List}
+        \end{highlights}
+    \end{onecolentry}
+    \end{projectentry}
+
+    \begin{projectentry}
+    \begin{twocolentry}{
+        \textit{Nov 2026}
+    }
+        \textbf{NextJS, Worthy Collection}
+    \end{twocolentry}
+    \vspace{0.10cm}
+    \begin{onecolentry}
+        \textit{NextJS, Mention-worthy, Projects}
+        \begin{highlights}
+            \item Access: \hrefWithoutArrow{https://github.com/josephchay/nextjs-worthy}{List}
+        \end{highlights}
+    \end{onecolentry}
+    \end{projectentry}
+
+    \begin{projectentry}
+    \begin{twocolentry}{
+        \textit{Sep 2024, Nov 2026}
+    }
+        \textbf{GSAP, Worthy Collection}
+    \end{twocolentry}
+    \vspace{0.10cm}
+    \begin{onecolentry}
+        \textit{GSAP, Mention-worthy, Projects}
+        \begin{highlights}
+            \item Access: \hrefWithoutArrow{https://github.com/josephchay/gsap-worthy}{List}
+        \end{highlights}
+    \end{onecolentry}
+    \end{projectentry}
+
+    \begin{projectentry}
+    \begin{twocolentry}{
+        \textit{Nov 2026}
+    }
+        \textbf{React, Worthy Collection}
+    \end{twocolentry}
+    \vspace{0.10cm}
+    \begin{onecolentry}
+        \textit{React, Mention-worthy, Projects}
+        \begin{highlights}
+            \item Access: \hrefWithoutArrow{https://github.com/josephchay/react-worthy}{List}
+        \end{highlights}
+    \end{onecolentry}
+    \end{projectentry}
+
+    \begin{projectentry}
+    \begin{twocolentry}{
+        \textit{Jul 2026 -- Nov 2026}
+    }
+        \textbf{ThreeJS, Worthy Collection}
+    \end{twocolentry}
+    \vspace{0.10cm}
+    \begin{onecolentry}
+        \textit{ThreeJS, Mention-worthy, Projects}
+        \begin{highlights}
+            \item Access: \hrefWithoutArrow{https://github.com/josephchay/threejs-worthy}{List}
+        \end{highlights}
+    \end{onecolentry}
+    \end{projectentry}
+
+    \begin{projectentry}
+    \begin{twocolentry}{
+        \textit{Jul 2026 -- Nov 2026}
+    }
+        \textbf{WebGL, Worthy Collection}
+    \end{twocolentry}
+    \vspace{0.10cm}
+    \begin{onecolentry}
+        \textit{WebGL, Mention-worthy, Projects}
+        \begin{highlights}
+            \item Access: \hrefWithoutArrow{https://github.com/josephchay/webgl-worthy}{List}
+        \end{highlights}
+    \end{onecolentry}
+    \end{projectentry}
+    
+    \begin{projectentry}
+    \begin{twocolentry}{
+        \textit{Nov 2026}
+    }
+        \textbf{Web Design and Development, Worthy Collection}
+    \end{twocolentry}
+    \vspace{0.10cm}
+    \begin{onecolentry}
+        \textit{Web Design and Development, Mention-worthy, Projects}
+        \begin{highlights}
+            \item Access: \hrefWithoutArrow{https://github.com/josephchay/web-des-dev-worthy}{List}
+        \end{highlights}
+    \end{onecolentry}
+    \end{projectentry}
+
+    % \begin{projectentry}
+    % \begin{twocolentry}{
+    %     \textit{Jan 2024 -- Nov 2026}
+    % }
+    %     \textbf{FotoFiesta, Immersive Photography Portfolio}
+    % \end{twocolentry}
+    % \vspace{0.10cm}
+    % \begin{onecolentry}
+    %     \textit{Concept, Design, Portfolio, Micro Interactions, Deployment}
+    %     \begin{highlights}
+    %         \item Stack: GLSL, Framer Motion, GSAP, HTML, CSS, JavaScript
+    %         \item Access: \hrefWithoutArrow{https://github.com/josephchay/fotofiesta}{Code \& Sample Screens}, \hrefWithoutArrow{https://josephchay.github.io/fotofiesta/}{Demo}
+    %     \end{highlights}
+    % \end{onecolentry}
+    % \end{projectentry}
+    
+    \begin{projectentry}
+    \begin{twocolentry}{
+        \textit{Jun 2025 -- Nov 2026}
+    }
+        \textbf{Customzied Plot Neural Network, Architecture Visuals}
+    \end{twocolentry}
+    \vspace{0.10cm}
+    \begin{onecolentry}
+        \textit{Plotting Neural Network Architecture, Visualizing Neural Network Layers, Nodes, and Connections, Visualizations}
+        \begin{highlights}
+            \item Stack: LaTeX, TikZ, PGF
+            \item Access: \hrefWithoutArrow{https://github.com/josephchay/plotnn}{Code}
+        \end{highlights}
+    \end{onecolentry}
+    \end{projectentry}
+
+    \begin{projectentry}
+    \begin{twocolentry}{
+        \textit{Nov 2026}
+    }
+        \textbf{Resume Generator, Interactive Editor}
+    \end{twocolentry}
+    \vspace{0.10cm}
+    \begin{onecolentry}
+        \textit{Editor, UI, PDF Exporter, LaTex Compiler}
+        \begin{highlights}
+            \item Stack: Python
+            \item Access: \hrefWithoutArrow{https://github.com/josephchay/resume-generator/tree/develop}{Code \& Usage Guides}
+        \end{highlights}
+    \end{onecolentry}
+    \end{projectentry}
+
+    \begin{projectentry}
+    \begin{twocolentry}{
+        \textit{Oct 2026}
+    }
+        \textbf{ScrapTF Flip Desk}
+    \end{twocolentry}
+    \vspace{0.10cm}
+    \begin{onecolentry}
+        \textit{Automation Helper, Trading Strategy, Data Visualization}
+        \begin{highlights}
+            \item Third-party APIs: \url{https://backpack.tf/}, \url{https://pricedb.io/}, \url{https://steamcommunity.com/dev}, \url{https://steamcommunity.com/market/}
+            \item External Marketplaces: \url{https://scrap.tf/}, \url{https://marketplace.tf/}, \url{https://stntrading.eu/}
+            \item Stack: Electron, React, Node.js, HTML, CSS, TypeScript, JavaScript, Vite, SQLite, REST APIs, WebSockets
+            \item Access: \hrefWithoutArrow{https://github.com/josephchay/scraptf-helper}{Code \& Usage Guides}, \hrefWithoutArrow{https://github.com/josephchay/scraptf-helper/issues}{Issues \& Discussions}
+        \end{highlights}
+    \end{onecolentry}
+    \end{projectentry}
+
+    \begin{projectentry}
+    \begin{twocolentry}{
+        \textit{Feb 2024 -- Aug 2026}
+    }
+        \textbf{Docket Notes, Interactive Note Taking and Diary Application}
+    \end{twocolentry}
+    \vspace{0.10cm}
+    \begin{onecolentry}
+        \textit{Design, Development, Database, Deployment}
+        \begin{highlights}
+            \item Stack: ReactJS, JavaScript, TailwindCSS, xState, Framer Motion, AnimeJS, GSAP
+            \item Access: \hrefWithoutArrow{https://github.com/josephchay/docket-notes/tree/develop}{Code \& Sample Screens}
+            \item Predecessor: \hrefWithoutArrow{https://github.com/josephchay/docket-notes-next/tree/develop}{Simple Version}
+        \end{highlights}
+    \end{onecolentry}
+    \end{projectentry}
+    
+    \begin{projectentry}
+    \begin{twocolentry}{
+        \textit{Jan 2025 -- May 2025}
+    }
+        \textbf{CodeFlux, Unravel and Refactor Codebase}
+    \end{twocolentry}
+    \vspace{0.10cm}
+    \begin{onecolentry}
+        \textit{Codebase Handler, Code Structuring, Code Refactoring, Code Documentation}
+        \begin{highlights}
+            \item Stack: Python, CSV, JavaScript
+            \item Access: \hrefWithoutArrow{https://github.com/josephchay/codeflux/tree/develop}{Code \& Usage Guides}
+            \item Predecessor: \url{https://github.com/josephchay/code-flaten}
+        \end{highlights}
+    \end{onecolentry}
+    \end{projectentry}
+    
+    \begin{projectentry}
+    \begin{twocolentry}{
+        \textit{Apr 2025}
+    }
+        \textbf{Basic Cryptography, Encryption and Decryption Algorithms}
+    \end{twocolentry}
+    \vspace{0.10cm}
+    \begin{onecolentry}
+        \textit{Ciphertext, Plaintext, Key, Encryption, Decryption, Algorithms}
+        \begin{highlights}
+            \item Stack: Python, Word List
+            \item Access: \hrefWithoutArrow{https://github.com/josephchay/michael-chung-basic-cryptography-algorithms}{Code \& Documentations}
+        \end{highlights}
+    \end{onecolentry}
+    \end{projectentry}
+
+    \begin{projectentry}
+    \begin{twocolentry}{
+        \textit{Jan 2025 -- Mar 2025}
+    }
+        \textbf{Vaegrant (Adapted), Platformer Game}
+    \end{twocolentry}
+    \vspace{0.10cm}
+    \begin{onecolentry}
+        \textit{2D, Pixel Art, Storytelling, Aesthetic Design, Physics and Maths, Sprite Animation}
+        \begin{highlights}
+            \item Stack: Python, Pygame, Microsoft Paint
+            \item Adaption Focus: Design, Development, Mechanics, Physics, Mathematics, Aesthetics
+            \item Access: \hrefWithoutArrow{https://github.com/josephchay/vaegrant-adaptation/tree/feat/entities/main}{Code \& Sample Screens}
+        \end{highlights}
+    \end{onecolentry}
+    \end{projectentry}
+    
+    \begin{projectentry}
+    \begin{twocolentry}{
+        \textit{Feb 2025}
+    }
+        \textbf{Yawnoc (Adapted), Platformer Game}
+    \end{twocolentry}
+    \vspace{0.10cm}
+    \begin{onecolentry}
+        \textit{Platform Compatibility}
+        \begin{highlights}
+            \item Stack: Python, CSV, JavaScript
+            \item Access: \hrefWithoutArrow{https://github.com/josephchay/yawnoc-adaptation}{Code \& Usage Guides}
+        \end{highlights}
+    \end{onecolentry}
+    \end{projectentry}
+    
+    \begin{projectentry}
+    \begin{twocolentry}{
+        \textit{Jan 2024 -- Feb 2025}
+    }
+        \textbf{Tileform, 2D Platformer Editor}
+    \end{twocolentry}
+    \vspace{0.10cm}
+    \begin{onecolentry}
+        \textit{Tile Editor, Level Editor, Physics, Mathematics, Logics}
+        \begin{highlights}
+            \item Stack: Python, Pygame, Microsoft Paint
+            \item Access: \hrefWithoutArrow{https://github.com/josephchay/tileform/tree/develop}{Code}
+        \end{highlights}
+    \end{onecolentry}
+    \end{projectentry}
+    
+    % \begin{projectentry}
+    % \begin{twocolentry}{
+    %     \textit{Jan 2025 -- Apr 2025}
+    % }
+    %     \textbf{Linguify - Low Latency Conversational AI Chatbot}
+    % \end{twocolentry}
+    % \vspace{0.10cm}
+    % \begin{onecolentry}
+    %     \textit{Generative AI, Conversational AI, Low Latency, Real-time Processing, NLP}
+    %     \begin{highlights}
+    %         \item Stack: PyTorch, RAG, LangChain, TTS, STT, Web Scraping
+    %         \item Access: \hrefWithoutArrow{https://github.com/josephchay/linguify}{Code}
+    %     \end{highlights}
+    % \end{onecolentry}
+    % \end{projectentry}
+
+    % \begin{projectentry}
+    % \begin{twocolentry}{
+    %     \textit{Sep 2024 -- Dec 2024}
+    % }
+    %     \textbf{Stable Adaptive Decompositional LDAS}
+    % \end{twocolentry}
+    % \vspace{0.10cm}
+    % \begin{onecolentry}
+    %     \textit{Reinforcement Learning, Exploration \& Exploitation Strategies, MuJoCo, OpenAI Gymnasium}
+    %     \begin{highlights}
+    %         \item Stack: PyTorch, Anaconda, LDAS, Action Selection (Spectral-Approach), Denoising, SME Loss
+    %         \item Access: \hrefWithoutArrow{https://github.com/josephchay/SADLDAS}{Code}, \hrefWithoutArrow{https://github.com/josephchay/SADLDAS/tree/main/results}{Video Results}, \hrefWithoutArrow{https://github.com/josephchay/SADLDAS/blob/main/ARS-2425-Task2-20580363.pdf}{Paper}
+    %         \item Environments solved within leaderboard defined thresholds:
+    %         \begin{itemize}[leftmargin=1.2em,topsep=0pt,itemsep=0pt,parsep=0pt]
+    %             \item Mountain Car Continuous (Version 0)
+    %             \item Lunar Lander Continuous (Version 3)
+    %             \item Pendulum (Version 1)
+    %             \item Cart Pole (Version 1)
+    %             \item Bipedal Walker (Version 3)
+    %             \item Ant (Version 5)
+    %             \item Half Cheetah (Version 5)
+    %             \item Hopper (Version 5)
+    %             \item Pusher (Version 5)
+    %             \item Walker 2D (Version 5)
+    %             \item Humanoid (Version 5)
+    %         \end{itemize}
+    %     \end{highlights}
+    % \end{onecolentry}
+    % \end{projectentry}
+
+    % \begin{projectentry}
+    % \begin{twocolentry}{
+    %     \textit{Sep 2024 -- Dec 2024}
+    % }
+    %     \textbf{Workflow Satisfiability Problem}
+    % \end{twocolentry}
+    % \vspace{0.10cm}
+    % \begin{onecolentry}
+    %     \textit{Constraint Satisfaction, Tooling solvers, Encoding Patterns, Mathematical Formulations, Symbolic AI}
+    %     \begin{highlights}
+    %         \item Stack: Genetic Evolutionary, Metaheuristic, Pigeonhole Principle, Bayesian Network
+    %         \item Access: \hrefWithoutArrow{https://github.com/josephchay/wsp-symbolic-ai}{Code}, \hrefWithoutArrow{https://github.com/josephchay/wsp-symbolic-ai/blob/main/documentation.pdf}{Paper}
+    %     \end{highlights}
+    % \end{onecolentry}
+    % \end{projectentry}
+
+    \begin{projectentry}
+    \begin{twocolentry}{
+        \textit{Nov 2024}
+    }
+        \textbf{Basic Constraint Satisfaction, Symbolic AI}
+    \end{twocolentry}
+    \vspace{0.10cm}
+    \begin{onecolentry}
+        \textit{Constraint Programming, OR-Tools, CP-SAT Solver, Bool Constraint Encoding}
+        \begin{highlights}
+            \item Stack: Python, Constraints Conditioning
+            \item Access: \hrefWithoutArrow{https://github.com/josephchay/doreen-sim-symbolic-artificial-intelligence-constraint-satisfaction}{Code, Sample Screens, \& Usage Guides}
+        \end{highlights}
+    \end{onecolentry}
+    \end{projectentry}
+
+    % \begin{projectentry}
+    % \begin{twocolentry}{
+    %     \textit{Sep 2024 -- Nov 2024}
+    % }
+    %     \textbf{Assessment Timetabling Scheduler}
+    % \end{twocolentry}
+    % \vspace{0.10cm}
+    % \begin{onecolentry}
+    %     \textit{Constraint Satisfaction Programming, Multi-Solver Optimization, Symbolic AI}
+    %     \begin{highlights}
+    %         \item Stack: SMT Solver, MILP Optimization, Evolutionary Algorithms, Metaheuristics
+    %         \item Access: \hrefWithoutArrow{https://github.com/josephchay/assessment-timetabler}{Code}, \hrefWithoutArrow{https://github.com/josephchay/assessment-timetabler/blob/main/documentation.pdf}{Paper}
+    %     \end{highlights}
+    % \end{onecolentry}
+    % \end{projectentry}
+
+    \begin{projectentry}
+    \begin{twocolentry}{
+        \textit{Feb 2024 -- Aug 2024}
+    }
+        \textbf{Dennis Snellberg, Portfolio Replication}
+    \end{twocolentry}
+    \vspace{0.10cm}
+    \begin{onecolentry}
+        \textit{Concept, Design, Portfolio, Micro Interactions, Enhanced Animations}
+        \begin{highlights}
+            \item Stack: Radix UI, Framer Motion, GSAP, Lenis, Next, React, Three, TypeScript
+            \item Access: \hrefWithoutArrow{https://github.com/josephchay/dennis-snellberg-recreate/tree/develop}{Code \& Usage Guides}
+        \end{highlights}
+    \end{onecolentry}
+    \end{projectentry}
+
+    % \begin{projectentry}
+    % \begin{twocolentry}{
+    %     \textit{Mar 2024 -- Jun 2024}
+    % }
+    %     \textbf{Vixta Fashion Studio, Fashion Designer Studio}
+    % \end{twocolentry}
+    % \vspace{0.10cm}
+    % \begin{onecolentry}
+    %     \textit{Concept, Design, Portfolio, Micro Interactions, Deployment}
+    %     \begin{highlights}
+    %         \item Stack: VueJS, TailwindCSS, Yarn, Framer Motion, GSAP
+    %         \item Access: \hrefWithoutArrow{https://github.com/josephchay/vixta-fashion-studio}{Code}, \hrefWithoutArrow{https://vixta.netlify.app/}{Demo}
+    %         \item Attribution: Public GitHub project, customized through branding and content modifications.
+    %     \end{highlights}
+    % \end{onecolentry}
+    % \end{projectentry}
+
+    % \begin{projectentry}
+    % \begin{twocolentry}{
+    %     \textit{Feb 2024 -- May 2024}
+    % }
+    %     \textbf{Jessica Bauer Conte, YouTuber and Vlogger}
+    % \end{twocolentry}
+    % \vspace{0.10cm}
+    % \begin{onecolentry}
+    %     \textit{Concept, Design, Portfolio, Micro Interactions, Deployment}
+    %     \begin{highlights}
+    %         \item Stack: VueJS, TailwindCSS, Yarn, Framer Motion, GSAP
+    %         \item Access: \hrefWithoutArrow{https://github.com/josephchay/jessica-conte-folio}{Code}, \hrefWithoutArrow{https://jess-conte.netlify.app/}{Demo}
+    %         \item Attribution: Public GitHub project, customized through branding and content modifications.
+    %     \end{highlights}
+    % \end{onecolentry}
+    % \end{projectentry}
+
+    % \begin{projectentry}
+    % \begin{twocolentry}{
+    %     \textit{May 2024}
+    % }
+    %     \textbf{Soccer Analyzer, Player Performance, Ball Tracking and Prediction}
+    % \end{twocolentry}
+    % \vspace{0.10cm}
+    % \begin{onecolentry}
+    %     \textit{Computer Vision, Object Detection, Occlusion, Position and Speed Tracking, Clustering}
+    %     \begin{highlights}
+    %         \item Stack: PyTorch, YOLOv5, OpenCV
+    %         \item Access: \hrefWithoutArrow{https://github.com/josephchay/soccer-analysis-yolov5}{Code}
+    %         \item Attribution: \url{https://youtu.be/neBZ6huolkg?si=5Jgu9WeOtGsfw4NL}
+    %     \end{highlights}
+    % \end{onecolentry}
+    % \end{projectentry}
+
+    % \begin{projectentry}
+    % \begin{twocolentry}{
+    %     \textit{Nov 2023 -- May 2024}
+    % }
+    %     \textbf{Stable Diffusion with DDPM Sampler, Image Generation Pipeline}
+    % \end{twocolentry}
+    % \vspace{0.10cm}
+    % \begin{onecolentry}
+    %     \textit{Pipeline, Unconditional Generation, Text-to-Image, Image-to-Image}
+    %     \begin{highlights}
+    %         \item Stack: PyTorch, DDPM, VAE, CLIP, Cross Attention, Diffusion
+    %         \item Access: \hrefWithoutArrow{https://github.com/josephchay/stable-diffusion-pytorch}{Code}
+    %     \end{highlights}
+    % \end{onecolentry}
+    % \end{projectentry}
+
+    \begin{projectentry}
+    \begin{twocolentry}{
+        \textit{Sep 2023 -- May 2024}
+    }
+        \textbf{Smart Fridge, Fridge Surveillance and Meal Planner}
+    \end{twocolentry}
+    \vspace{0.10cm}
+    \begin{onecolentry}
+        \textit{Machine Learning, MobileApp Development, Computer Vision, Object Detection}
+        \begin{highlights}
+            \item Stack: Pytorch, TensorFlow, Flutter, Dart, Swift, Kotlin, InnoDB
+            \item Access: \hrefWithoutArrow{https://github.com/josephchay/smart-fridge-model-training}{AI Code}, \hrefWithoutArrow{https://github.com/josephchay/smart-fridge}{App Code and Sample Screens}, \hrefWithoutArrow{https://github.com/josephchay/smart-fridge/stargazers}{Stargazers}, \hrefWithoutArrow{https://github.com/josephchay/smart-fridge/blob/main/G52GRP\%20Final\%20Group\%20Report.pdf}{Report Document (Insubstantial)}
+            \item \textit{Disclosure: Work ended in stage before "Prototype Level" due to lack of resources and time.}
+        \end{highlights}
+    \end{onecolentry}
+    \end{projectentry}
+
+    \begin{projectentry}
+    \begin{twocolentry}{
+        \textit{Apr 2024 -- May 2024}
+    }
+        \textbf{Bin Packing Problem, Single Dimension, NP-Hard}
+    \end{twocolentry}
+    \vspace{0.10cm}
+    \begin{onecolentry}
+        \textit{First-Fit Decreasing, Tabu Search, Genetic Meta-heuristic, Simulated Annealing}
+        \begin{highlights}
+            \item Stack: Java, Heuristics, Meta-heuristics, Search Strategies
+            \item Access: \hrefWithoutArrow{https://github.com/josephchay/1d-bp-java-4-algos}{Code}, \hrefWithoutArrow{https://github.com/josephchay/1d-bp-java-4-algos/blob/main/conference.pdf}{Paper}
+        \end{highlights}
+    \end{onecolentry}
+    \end{projectentry}
+
+    \begin{projectentry}
+    \begin{twocolentry}{
+        \textit{Feb 2024 -- May 2024}
+    }
+        \textbf{Garbage Management System, Optimal Path Finder}
+    \end{twocolentry}
+    \vspace{0.10cm}
+    \begin{onecolentry}
+        \textit{Greedy Algorithm, Optimized Algorithms, Travelling Salesman Problem Algorithm}
+        \begin{highlights}
+            \item Stack: C, C++, Cmake, Route Finding Algorithms, Database
+            \item Access: \hrefWithoutArrow{https://github.com/josephchay/garbage-optimal-path-finder-cpp}{Code}, \hrefWithoutArrow{https://github.com/josephchay/garbage-optimal-path-finder-cpp/blob/main/documentation.pdf}{Paper}
+        \end{highlights}
+    \end{onecolentry}
+    \end{projectentry}
+
+    \begin{projectentry}
+    \begin{twocolentry}{
+        \textit{Feb 2024}
+    }
+        \textbf{JotIt, Interactive Note Taking and Diary Application}
+    \end{twocolentry}
+    \vspace{0.10cm}
+    \begin{onecolentry}
+        \textit{Design, Development, Database, Deployment}
+        \begin{highlights}
+            \item Stack: ReactJS, Vite, JavaScript, TailwindCSS, Framer Motion, GSAP
+            \item Access: \hrefWithoutArrow{https://github.com/josephchay/jotit}{Code}, \hrefWithoutArrow{https://jotitnow.netlify.app/}{Demo}
+        \end{highlights}
+    \end{onecolentry}
+    \end{projectentry}
+
+    \begin{projectentry}
+    \begin{twocolentry}{
+        \textit{Dec 2023 -- Jan 2024}
+    }
+        \textbf{Bricksthetics, Interactive Aesthetic Brick-breaker}
+    \end{twocolentry}
+    \vspace{0.10cm}
+    \begin{onecolentry}
+        \textit{Game Development, Applied Mathematics, Micro Interactions}
+        \begin{highlights}
+            \item Stack: Java, HTML, Maven, SFX, Particle Systems
+            \item Access: \hrefWithoutArrow{https://github.com/josephchay/bricksthetics}{Code}, \hrefWithoutArrow{https://github.com/josephchay/bricksthetics/blob/main/Design.pdf}{Framework Design}
+        \end{highlights}
+    \end{onecolentry}
+    \end{projectentry}
+    
+    \begin{projectentry}
+    \begin{twocolentry}{
+        \textit{Sep 2023 -- Oct 2023}
+    }
+        \textbf{Sonoroso, PHP Framework}
+    \end{twocolentry}
+    \vspace{0.10cm}
+    \begin{onecolentry}
+        \textit{Custom Framework, MVC Architecture, Routing, Query Builder}
+        \begin{highlights}
+            \item Status: WIP
+            \item Stack: PHP, Composer, YAML, Twig, Symfony
+            \item Access: \hrefWithoutArrow{https://github.com/josephchay/sonoroso/tree/feature/composer/main}{Code}
+        \end{highlights}
+    \end{onecolentry}
+    \end{projectentry}
+
+    \begin{projectentry}
+    \begin{twocolentry}{
+        \textit{Sep 2022 -- Nov 2022}
+    }
+        \textbf{Hospital Selayang Malaysia, Datatics Dashboard}
+    \end{twocolentry}
+    \vspace{0.10cm}
+    \begin{onecolentry}
+        \textit{Data Visualization, Dashboard, Appointment Management System, Pagination, Email System}
+        \begin{highlights}
+            \item Stack: HTML, CSS, JavaScript, PHP, MySQL, Bootstrap
+            \item Access: \hrefWithoutArrow{https://github.com/josephchay/hospital-selayang-datatics}{Code and Sample Screens}
+        \end{highlights}
+    \end{onecolentry}
+    \end{projectentry}
+
+    % % INTERESTS AND ACTIVITIES
+    % \section{Interests and Activities}
+    
+    % \begin{firstprojectentry}
+    % \begin{twocolentry}{
+    %     \textit{Sep 2026 -- present}
+    % }
+    %     \textbf{Media Albums, Organization}
+    % \end{twocolentry}
+    % \vspace{0.10cm}
+    % \begin{onecolentry}
+    %     \textit{Traditionizing and Culturing, Documentings, Controversies, Examples}
+    %     \begin{highlights}
+    %         \item Intention: Spiritualizing perspectives, Analyzing media and gossips
+    %         \item Access: \hrefWithoutArrow{https://discord.gg/hqc6HCpH2}{Library}
+    %     \end{highlights}
+    % \end{onecolentry}
+    % \end{firstprojectentry}
+    
+    % \begin{projectentry}
+    % \begin{twocolentry}{
+    %     \textit{Jul 2022, Sep 2023, Oct 2026 -- present}
+    % }
+    %     \textbf{Steam Community Screenshots, Wallpapering Revelations}
+    % \end{twocolentry}
+    % \vspace{0.10cm}
+    % \begin{onecolentry}
+    %     \textit{Team Fortress 2, Aesthetic Indies, Controversy Captioning}
+    %     \begin{highlights}
+    %         \item Method: In-game photography, curation of screenshots
+    %         \item Access: \hrefWithoutArrow{https://steamcommunity.com/id/skylarkspirit/screenshots}{Library}
+    %     \end{highlights}
+    % \end{onecolentry}
+    % \end{projectentry}
+    
+    % \begin{projectentry}
+    % \begin{twocolentry}{
+    %     \textit{June 2022 -- present}
+    % }
+    %     \textbf{Team Fortress 2 Trading, Item Flipping}
+    % \end{twocolentry}
+    % \vspace{0.10cm}
+    % \begin{onecolentry}
+    %     \textit{Team Fortress 2, Trading, Item Flipping, Market Analysis}
+    %     \begin{highlights}
+    %         \item Method: In-game trading, market analysis, in-game item currencies
+    %         \item Access: \hrefWithoutArrow{https://steamcommunity.com/id/skylarkspirit/}{Profile}
+    %     \end{highlights}
+    % \end{onecolentry}
+    % \end{projectentry}
+    
+    % \begin{projectentry}
+    % \begin{twocolentry}{
+    %     \textit{Oct 2026 -- present}
+    % }
+    %     \textbf{Team Fortress 2, Film Making}
+    % \end{twocolentry}
+    % \vspace{0.10cm}
+    % \begin{onecolentry}
+    %     \textit{Top-Scoring, Team Assists, Map Control, Team Health Management, Team Coordination, Quickplays, In-Game Self-Cinematics}
+    %     \begin{highlights}
+    %         \item Account: \hrefWithoutArrow{https://steamcommunity.com/id/skylarkspirit/}{Profile}
+    %         \item Community: \hrefWithoutArrow{https://steamcommunity.com/app/440}{Official Contents}
+    %         \item Rank: \hrefWithoutArrow{https://steamcommunity.com/sharedfiles/filedetails/?id=3845857235}{Casual}
+    %     \end{highlights}
+    % \end{onecolentry}
+    % \end{projectentry}
+    
+    % \begin{projectentry}
+    % \begin{twocolentry}{
+    %     \textit{Sep 2024 -- Nov 2024, Oct 2026}
+    % }
+    %     \textbf{Boom Beach, Military Aesthetics Strategy}
+    % \end{twocolentry}
+    % \vspace{0.10cm}
+    % \begin{onecolentry}
+    %     \textit{Military Propaganda Base Aesthetics, Propaganda Base Design, Maximizing Statues}
+    %     \begin{highlights}
+    %         \item Base: \hrefWithoutArrow{https://imgur.com/a/RDYETO5}{Design Layout}
+    %         \item Rank: Brigadier III, 1012 VPs
+    %         \item Task Force: \hrefWithoutArrow{https://link.boombeach.com?url=boombeach\%3A\%2F\%2FViewTaskforce\%3Ftag\%3D\%25232J9L8C9G}{Invite Link}
+    %         \item High Score: \hrefWithoutArrow{https://imgur.com/a/brYpq8Z}{Malaysia Leaderboard}
+    %     \end{highlights}
+    % \end{onecolentry}
+    % \end{projectentry}
+
+    % PROFICIENCY AND TOOLS
+    \section{Proficiency and Tools}
+
+    \begin{firstprojectentry}
+    \begin{twocolentry}{
+        \textit{}
+    }
+        \textbf{Algorithmic Programming Languages and Frameworks}
+    \end{twocolentry}
+    \vspace{0.10cm}
+    \begin{onecolentry}
+        \begin{highlights}
+            \item C, C++, Java, Python
+            \item PyTorch, TensorFlow
+            \item Anaconda, Jupyter, Google Colab, Matlab
+            \item Matplotlib, Matlab, LaTeX
+        \end{highlights}
+    \end{onecolentry}
+    \end{firstprojectentry}
+
+    \begin{projectentry}
+    \begin{twocolentry}{
+        \textit{}
+    }
+        \textbf{Application Development Languages and Frameworks}
+    \end{twocolentry}
+    \vspace{0.10cm}
+    \begin{onecolentry}
+        \begin{highlights}
+            \item Frontend (HTML, React and Native, Next, Vue, TypeScript, JavaScript, Node, Flutter, jQuery)
+            \item Desktop Applications (Electron)
+            \item Database Frameworks (PHP, MYSQL, Laravel)
+            \item Stylings (CSS, SASS, Tailwind, Bootstrap)
+            \item Animations (GSAP, Framer Motion, LocomotiveScroll, ScrollTrigger)
+            \item Configurations (Vite, Webpack, Babel, ESLint, Prettier, JSON, YAML, TOML, XML, INI, CSV)
+            \item Documentation (Markdown, LaTeX)
+            \item Communication (REST APIs, WebSockets)
+        \end{highlights}
+    \end{onecolentry}
+    \end{projectentry}
+
+    \begin{projectentry}
+    \begin{twocolentry}{
+        \textit{}
+    }
+        \textbf{Miscellaneous Tools and Frameworks}
+    \end{twocolentry}
+    \vspace{0.10cm}
+    \begin{onecolentry}
+        \begin{highlights}
+            \item Version Control Systems (GitHub, Bitbucket)
+            \item Command-Line (Git, Bash, PowerShell, Command Prompt)
+            \item IDEs (VsCode, Intellij, IDLE)
+        \end{highlights}
+    \end{onecolentry}
+    \end{projectentry}
+
+    % LANGUAGES
+    \section{Languages}
+
+    \begin{firstprojectentry}
+    \begin{twocolentry}{
+        \textit{}
+    }
+        \textbf{Spoken and Written}
+    \end{twocolentry}
+    \vspace{0.10cm}
+    \begin{onecolentry}
+        \begin{highlights}
+            \item High Proficiency (English, Mandarin)
+            \item Moderate Proficiency (Cantonese, Malay)
+            % \item Very Low Proficiency (Instrumentation: German, French, Italian)
+        \end{highlights}
+    \end{onecolentry}
+    \end{firstprojectentry}
+
+    % % PERSPECTIVES
+    % \section{Perspectives}
+    
+    % \begin{firstprojectentry}
+    % \begin{twocolentry}{
+    %     \textit{Oct 2026 -- Nov 2026}
+    % }
+    %     \textbf{Economy Trivia, Afterthought}
+    % \end{twocolentry}
+    % \vspace{0.10cm}
+    % \begin{onecolentry}
+    %     \textit{Interpersonal, Interpretation, Reserving acts, Actualization}
+    %     \begin{highlights}
+    %         \item Audience Demographics: General Public, Quiet, Observers, Inquisitive
+    %         \item \textit{Purpose: Rectituding the perceptions and interpretations of the introverted}
+    %         \item Access: \hrefWithoutArrow{https://steamcommunity.com/id/skylarkspirit/}{Info Box of}
+    %     \end{highlights}
+    % \end{onecolentry}
+    % \end{firstprojectentry}
+\end{document}

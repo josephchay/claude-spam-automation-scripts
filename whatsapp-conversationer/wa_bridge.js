@@ -25,11 +25,10 @@
 
 const path = require('path');
 const readline = require('readline');
-const { execFileSync } = require('child_process');
 const { createClient, connect } = require('./wa_client');
+const { runPython: runPy } = require('./wa_python');
 const notifier = require('./wa_notify');
 
-const PYTHON = process.env.WA_PYTHON || (process.platform === 'win32' ? 'python' : 'python3');
 const TOOL = path.join(__dirname, 'wa_assistant.py');
 const DRY_RUN = process.argv.includes('--dry-run');
 const GROUPS = process.argv.includes('--groups');
@@ -40,13 +39,11 @@ const ask = (q) => new Promise((resolve) => rl.question(q, resolve));
 
 // ---- talk to the Python tool (message text goes via stdin, so no quoting/escaping issues)
 function py(args, input) {
-  return execFileSync(PYTHON, [TOOL, ...args], {
-    input, encoding: 'utf8', maxBuffer: 16 * 1024 * 1024, stdio: ['pipe', 'pipe', 'pipe'],
-  });
+  return runPy(TOOL, args, input);
 }
-const errText = (e) => (e && e.code === 'ENOENT'
-  ? `Python not found ("${PYTHON}"). Set WA_PYTHON to your python executable.`
-  : String((e && (e.stderr || e.message)) || e).trim());
+// resolvePython() (inside runPy) already gives a complete, actionable message when Python
+// itself can't be found; this only needs to format failures from the TOOL once Python is found.
+const errText = (e) => String((e && (e.stderr || e.message)) || e).trim();
 const lastLine = (e) => errText(e).split('\n').pop();
 
 function getSuggestions(text) {

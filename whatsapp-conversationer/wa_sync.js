@@ -35,10 +35,9 @@
 'use strict';
 
 const path = require('path');
-const { execFileSync } = require('child_process');
 const { createClient, connect } = require('./wa_client');
+const { runPython: runPy } = require('./wa_python');
 
-const PYTHON = process.env.WA_PYTHON || (process.platform === 'win32' ? 'python' : 'python3');
 const TOOL = path.join(__dirname, 'wa_assistant.py');
 const MEDIA_TYPES = new Set(['image', 'video', 'audio', 'ptt', 'sticker', 'document']);
 const TEXT_TYPES = new Set(['chat', ...MEDIA_TYPES]);
@@ -65,13 +64,11 @@ function withTimeout(promise, ms, label) {
 }
 
 function runPython(args, input) {
-  return execFileSync(PYTHON, [TOOL, ...args], {
-    input, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024, stdio: ['pipe', 'pipe', 'pipe'],
-  });
+  return runPy(TOOL, args, input);
 }
-const errText = (e) => (e && e.code === 'ENOENT'
-  ? `Python not found ("${PYTHON}"). Set WA_PYTHON to your python executable.`
-  : String((e && (e.stderr || e.message)) || e).trim());
+// resolvePython() already gives a complete, actionable message when Python itself can't be
+// found; this only needs to format failures from the TOOL (wa_assistant.py) once Python is found.
+const errText = (e) => String((e && (e.stderr || e.message)) || e).trim();
 
 function importBatch(records) {
   if (!records.length) return 0;
