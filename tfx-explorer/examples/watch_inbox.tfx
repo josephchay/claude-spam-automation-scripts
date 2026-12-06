@@ -1,0 +1,18 @@
+# React to something happening OUTSIDE the explorer.
+#
+#   tfx run examples/watch_inbox.tfx --cd ~/inbox
+#   ...then, from another terminal:    touch ~/inbox/go.txt      (or:  tfx ctl touch go.txt)
+#
+# Files that appear from outside flash green in the explorer as they arrive.
+
+echo "Waiting up to 60 s for go.txt ..."
+waitfor exists go.txt --timeout=60
+echo "go.txt arrived"
+
+if missing processed
+  mkdir processed
+end
+focus go.txt
+cut
+paste processed
+echo "moved go.txt into processed/"

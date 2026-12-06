@@ -1,0 +1,11 @@
+# Helper for organize_by_type.tfx - expects $EXT (e.g. jpg) and $DEST (folder name).
+# Moves every *.$EXT in the current folder into $DEST, creating it on demand.
+set PATTERN *.$EXT
+if exists $PATTERN
+  if missing $DEST
+    mkdir $DEST
+  end
+  select $PATTERN
+  cut
+  paste $DEST
+end

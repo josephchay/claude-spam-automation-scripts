@@ -1,0 +1,16 @@
+# ~/.config/tfx/init.tfx  (or the file named by $TFX_CONFIG)
+# Runs once when the explorer starts. Same language as any other script.
+
+option conflict rename            # pasting never overwrites
+option panel right                # put the live log beside the files on wide terminals
+
+# keys: names are j, G, space, enter, esc, tab, shift-tab, f1..f12, ctrl-x ...
+map f2 @rename                    # '@name' triggers a built-in prompt (rename, mkdir, touch, search, filter, ...)
+map f7 @mkdir
+map f8 @purge
+map ctrl-g shell git status --short
+map ctrl-b bookmarks
+
+# bookmarks (use `try` so a missing folder does not stop the rest)
+try bookmark dl ~/Downloads
+try bookmark docs ~/Documents

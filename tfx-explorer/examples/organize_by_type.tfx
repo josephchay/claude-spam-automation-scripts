@@ -1,0 +1,31 @@
+# Sort the files of a folder into sub-folders by type.
+#
+#   tfx run examples/organize_by_type.tfx --cd ~/Downloads
+#
+# Every move goes through the undo journal, so pressing `u` (or running `undo`)
+# takes it back step by step. Name clashes never overwrite: they become "name (1).ext".
+
+option conflict rename
+
+set DEST Images
+for EXT in jpg jpeg png gif webp svg
+  include lib/move_ext.tfx
+end
+
+set DEST Documents
+for EXT in pdf doc docx odt txt md rtf csv xlsx
+  include lib/move_ext.tfx
+end
+
+set DEST Audio
+for EXT in mp3 flac wav ogg m4a
+  include lib/move_ext.tfx
+end
+
+set DEST Archives
+for EXT in zip gz tgz bz2 xz 7z rar
+  include lib/move_ext.tfx
+end
+
+select_none
+echo "Done. Press u to undo, one step at a time."

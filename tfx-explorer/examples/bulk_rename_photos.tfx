@@ -1,0 +1,25 @@
+# Three ways to rename a batch of files - each one undoable.
+#
+#   tfx run examples/bulk_rename_photos.tfx          (works in any folder; creates photos-demo/)
+
+mkdir photos-demo
+cd photos-demo
+touch IMG_0001.JPG IMG_0002.JPG IMG_0003.JPG IMG_0004.JPG notes.TXT
+
+# 1. regex: lower-case the extension of the selected files
+select *.JPG
+bulk_rename '\.JPG$' '.jpg'
+
+# 2. template: {n} counter, {stem}, {ext}, {name} are available
+select *.jpg
+rename_seq 'holiday_{n:03d}{ext}' --start=1
+assert exists holiday_004.jpg
+
+# 3. one file by hand
+rename notes.TXT notes.txt
+
+# every step is in the journal
+journal
+undo 3
+assert exists IMG_0001.JPG
+echo "renamed, then un-renamed"

@@ -10,10 +10,13 @@
  * into wa_data/ so the frequencies keep learning. Run wa_sync.js first (or `learn`) to seed data.
  *
  *   npm install whatsapp-web.js qrcode-terminal        (Node 18+)
- *   node wa_bridge.js [--dry-run] [--groups]
+ *   node wa_bridge.js [--dry-run] [--groups] [--reset-session]
  *
- *   --dry-run   only show suggestions; never prompt, send, record, or notify
- *   --groups    also handle group chats (ignored by default)
+ *   --dry-run        only show suggestions; never prompt, send, record, or notify
+ *   --groups         also handle group chats (ignored by default)
+ *   --reset-session  clear a stuck/corrupt saved session before connecting (new QR scan needed) -
+ *                     see wa_client.js for the Windows session-lock crash this is for; a bare run
+ *                     already prints the same advice if that happens mid-run
  *
  * UNOFFICIAL: whatsapp-web.js drives WhatsApp Web in a headless browser. WhatsApp does not
  * allow unofficial clients, so the account you link CAN be blocked. Use at your own risk.
@@ -25,13 +28,14 @@
 
 const path = require('path');
 const readline = require('readline');
-const { createClient, connect } = require('./wa_client');
+const { connectWithRetry, resetSession } = require('./wa_client');
 const { runPython: runPy } = require('./wa_python');
 const notifier = require('./wa_notify');
 
 const TOOL = path.join(__dirname, 'wa_assistant.py');
 const DRY_RUN = process.argv.includes('--dry-run');
 const GROUPS = process.argv.includes('--groups');
+const RESET = process.argv.includes('--reset-session');
 const MEDIA_TYPES = new Set(['image', 'video', 'audio', 'ptt', 'sticker', 'document']);
 
 const rl = readline.createInterface({ input: process.stdin, output: process.stdout });
@@ -78,12 +82,13 @@ function showOptions(res) {
     `   [${i + 1}] ${stars(o.stars)}  ${o.text.replace(/\n/g, ' / ')}   ${Math.round(o.share * 100)}% (${o.count}x)`));
 }
 
-// ---- WhatsApp client
-const client = createClient();
+// ---- WhatsApp client: assigned once connectWithRetry() succeeds (see main()), since a retry
+// creates a fresh Client instance per attempt rather than reusing one that hit a known failure.
+let client;
 
 async function shutdown() {
   try {
-    await Promise.race([client.destroy(), new Promise((r) => setTimeout(r, 5000))]);
+    if (client) await Promise.race([client.destroy(), new Promise((r) => setTimeout(r, 5000))]);
   } catch (_) { /* ignore */ }
   process.exit(0);
 }
@@ -137,14 +142,6 @@ async function handle(msg) {
   teach(chatName, text, reply);
 }
 
-// Messages are handled one at a time so prompts never overlap.
-let queue = Promise.resolve();
-client.on('message', (msg) => {
-  queue = queue.then(() => handle(msg)).catch((e) => console.error('Error: ' + ((e && e.message) || e)));
-});
-
-client.on('disconnected', (reason) => { console.error('Disconnected: ' + reason); process.exit(1); });
-
 async function main() {
   // Fail early (before opening a browser) if the Python side is not ready.
   try {
@@ -153,13 +150,32 @@ async function main() {
     console.error(errText(e));
     process.exit(1);
   }
+  if (RESET) {
+    const r = await resetSession();
+    if (!r.ok) {
+      console.error(`Could not clear the saved session (${(r.error && r.error.message) || r.error}). ` +
+        'Close any leftover Chromium process from a previous run and try again, or delete the ' +
+        'folder by hand once nothing is using it.');
+      process.exit(1);
+    }
+    console.log(r.existed ? 'Cleared the saved session - scanning a fresh QR code.' : 'No saved session to clear.');
+  }
   console.log('Starting WhatsApp Web (first run needs a QR scan; after that this reuses the saved session)...');
   try {
-    await connect(client);
+    client = await connectWithRetry();
   } catch (e) {
     console.error(String((e && e.message) || e));
     process.exit(1);
   }
+
+  // Messages are handled one at a time so prompts never overlap. Wired here, not at module scope,
+  // because a retried connect may have created a different client instance than the first one.
+  let queue = Promise.resolve();
+  client.on('message', (msg) => {
+    queue = queue.then(() => handle(msg)).catch((e) => console.error('Error: ' + ((e && e.message) || e)));
+  });
+  client.on('disconnected', (reason) => { console.error('Disconnected: ' + reason); process.exit(1); });
+
   console.log(`Connected${DRY_RUN ? ' (dry run: nothing will be sent, saved, or notified)' : ''}. Waiting for messages... (Ctrl+C to quit)`);
 }
 

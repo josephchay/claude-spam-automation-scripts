@@ -22,6 +22,11 @@
  *   node wa_sync.js --groups           # also back up group chats (skipped by default)
  *   node wa_sync.js --chat "Aisha"     # only chats whose name/number contains this text
  *   node wa_sync.js --limit 1000       # per-chat cap (default 300)
+ *   node wa_sync.js --reset-session    # clear a stuck/corrupt saved session, then connect fresh
+ *                                       # (you'll need to scan the QR code again) - see wa_client.js
+ *                                       # for the Windows "EBUSY/EPERM...unlink...wwebjs_auth" crash
+ *                                       # this is for; a bare run already prints the same advice if
+ *                                       # that happens mid-run, so you don't need this pre-emptively
  *
  * On limits: whatsapp-web.js's fetchMessages is known to be unreliable with very large or
  * unlimited (Infinity) limits - depending on the installed version it can return just one
@@ -35,7 +40,7 @@
 'use strict';
 
 const path = require('path');
-const { createClient, connect } = require('./wa_client');
+const { connectWithRetry, runGuarded, resetSession } = require('./wa_client');
 const { runPython: runPy } = require('./wa_python');
 
 const TOOL = path.join(__dirname, 'wa_assistant.py');
@@ -48,6 +53,7 @@ const argv = process.argv.slice(2);
 const flag = (name) => argv.includes(name);
 const opt = (name, def) => { const i = argv.indexOf(name); return i >= 0 && argv[i + 1] !== undefined ? argv[i + 1] : def; };
 const GROUPS = flag('--groups');
+const RESET = flag('--reset-session');
 const FILTER = (opt('--chat', '') || '').toLowerCase();
 const LIMIT = Math.max(1, parseInt(opt('--limit', '300'), 10) || 300);
 
@@ -93,10 +99,21 @@ async function main() {
     process.exit(1);
   }
 
-  const client = createClient();
+  if (RESET) {
+    const r = await resetSession();
+    if (!r.ok) {
+      console.error(`Could not clear the saved session (${(r.error && r.error.message) || r.error}). ` +
+        'Close any leftover Chromium process from a previous run and try again, or delete the ' +
+        'folder by hand once nothing is using it.');
+      process.exit(1);
+    }
+    console.log(r.existed ? 'Cleared the saved session - scanning a fresh QR code.' : 'No saved session to clear.');
+  }
+
   console.log('Connecting to WhatsApp Web (first run needs a QR scan; after that this reuses the saved session)...');
+  let client;
   try {
-    await connect(client);
+    client = await connectWithRetry();
   } catch (e) {
     console.error(String((e && e.message) || e));
     process.exit(1);
@@ -105,7 +122,7 @@ async function main() {
 
   let chats;
   try {
-    chats = await client.getChats();
+    chats = await runGuarded(() => client.getChats());
   } catch (e) {
     console.error('Could not list chats: ' + ((e && e.message) || e));
     await client.destroy().catch(() => {});
@@ -127,7 +144,7 @@ async function main() {
     process.stdout.write(`  [${i + 1}/${chats.length}] ${label} ... `);
     let msgs;
     try {
-      msgs = await withTimeout(chat.fetchMessages({ limit: LIMIT }), PER_CHAT_TIMEOUT_MS, 'timed out');
+      msgs = await withTimeout(runGuarded(() => chat.fetchMessages({ limit: LIMIT })), PER_CHAT_TIMEOUT_MS, 'timed out');
     } catch (e) {
       console.log('skipped (' + ((e && e.message) || e) + ')');
       failed++;

@@ -1,0 +1,32 @@
+# Pack this folder's *.log files into a dated archive, keep a copy elsewhere,
+# then move the originals to the trash.
+#
+#   tfx run examples/backup_and_prune.tfx --cd /var/log/myapp --var KEEP=~/Backups
+#
+# Variables come from --var (or `set`); ${NAME:-default} supplies a fallback.
+
+set KEEP ${KEEP:-~/Backups}
+
+if missing *.log
+  echo "no .log files here - nothing to do"
+  exit
+end
+
+set STAMP $TODAY            # built-in: 2026-12-05 (also $NOW with the time)
+
+select *.log
+compress logs-$STAMP.tar.gz
+select_none
+
+focus logs-$STAMP.tar.gz
+size
+
+if missing $KEEP
+  mkdir $KEEP
+end
+copy
+paste $KEEP
+
+select *.log
+delete                     # to the trash - `undo` brings the logs back
+echo "archived logs-$STAMP.tar.gz and a copy in $KEEP"

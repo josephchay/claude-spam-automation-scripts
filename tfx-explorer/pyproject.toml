@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tfx-explorer"
+version = "1.1.0"
+description = "A scriptable terminal file explorer with live feedback"
+readme = "README.md"
+requires-python = ">=3.8"
+license = { text = "MIT" }
+keywords = ["file manager", "terminal", "tui", "automation", "curses"]
+classifiers = [
+  "Environment :: Console :: Curses",
+  "Operating System :: POSIX",
+  "Operating System :: Microsoft :: Windows",
+  "Programming Language :: Python :: 3",
+  "Topic :: System :: Filesystems",
+]
+
+[project.scripts]
+tfx = "tfx.cli:main"
+
+[tool.setuptools]
+packages = ["tfx"]
